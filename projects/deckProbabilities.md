@@ -7,7 +7,7 @@ tools: 6
 
 <style type="text/css" media="screen">
     .card{
-        width:75px;
+        width:90px;
         height: 150px;
         border: 3px solid silver;
         display: inline-block;
