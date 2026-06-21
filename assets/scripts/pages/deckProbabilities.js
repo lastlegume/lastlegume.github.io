@@ -24,7 +24,7 @@ let basics = 0;
 
 
 async function addDeck() {
-    if (populate(input.value)) {
+    if ((await populate(input.value))) {
         let opt = document.createElement('option');
         let name = deckName.value;
         let used = localStorage.getItem("dp++" + name);
@@ -64,7 +64,6 @@ function view(e) {
     getExactProbabilities((card.children[2].innerText) * 1, (basics - ((card.children[3].innerText === "Basic") ? ((card.children[2].innerText) * 1) : 0)), (card.children[3].innerText === "Basic"))
 }
 async function populate(str) {
-    document.getElementById("stats").classList.remove("hide");
     basics = 0;
     copies = 0;
     decks.innerHTML = "";
@@ -120,16 +119,19 @@ async function populate(str) {
         }
     }
     if (totalSize == 60 && basics > 0) {
+        document.getElementById("stats").classList.remove("hide");
+        
         let mulligans = document.createElement('div');
         let basicsData = mulliganRes.split("\n")[basics].split(",");
         mulligans.innerHTML = `Expected number of mulligans: ${(basicsData[9]*1).toFixed(6)}<br>
         Expected number of basics in starting hand after mulligans: ${(basicsData.slice(1, -2).reduce((p,c,i)=>1*p+1*c*i)*1).toFixed(6)}`;
+        generalStats.textContent = "";
         generalStats.appendChild(mulligans);
         
         decks.appendChild(deck);
         return true;
     }
-    decks.innerText = "Invalid Deck";
+    decks.innerText = `Invalid Deck: deck has ${totalSize} cards and ${basics} basics.`;
     return false;
 }
 async function getStage(name) {
@@ -165,8 +167,8 @@ async function getExactProbabilities(c, b, isBasic) {
     let handProbs = handRes.split("\n")[idx].split(",").slice(1).filter((v) => v > 0);
     let prizeProbs = prizeRes.split("\n")[idx].split(",").slice(1).filter((v) => v > 0);
 
-    handText = "<h4>Exact Hand Probabilities:</h4>\n" + handProbs.map((v, i) => `${i} copies in hand: ${(v * 100).toFixed(5)}% (${(v * 1).toFixed(7)})`).join("<br>");
-    prizeText = "<h4>Exact Prize Probabilities:</h4>\n" + prizeProbs.map((v, i) => `${i} copies in prizes: ${(v * 100).toFixed(5)}% (${(v * 1).toFixed(7)})`).join("<br>");
+    handText = "<h4>Exact Hand Probabilities:</h4>\n" + handProbs.map((v, i) => `${i} copies in hand: ${(v * 100).toFixed(5)}%`).join("<br>");
+    prizeText = "<h4>Exact Prize Probabilities:</h4>\n" + prizeProbs.map((v, i) => `${i} copies in prizes: ${(v * 100).toFixed(5)}%`).join("<br>");
 
     
     let header = document.createElement('h3');
