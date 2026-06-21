@@ -165,8 +165,8 @@ async function getExactProbabilities(c, b, isBasic) {
     let handProbs = handRes.split("\n")[idx].split(",").slice(1).filter((v) => v > 0);
     let prizeProbs = prizeRes.split("\n")[idx].split(",").slice(1).filter((v) => v > 0);
 
-    handText = "<h4>Exact Hand Probabilities:</h4>\n" + handProbs.map((v, i) => `${i} copies in hand: ${(v * 1).toFixed(6)}`).join("<br>");
-    prizeText = "<h4>Exact Prize Probabilities:</h4>\n" + prizeProbs.map((v, i) => `${i} copies in prizes: ${(v * 1).toFixed(6)}`).join("<br>");
+    handText = "<h4>Exact Hand Probabilities:</h4>\n" + handProbs.map((v, i) => `${i} copies in hand: ${(v * 100).toFixed(5)}% (${(v * 1).toFixed(7)})`).join("<br>");
+    prizeText = "<h4>Exact Prize Probabilities:</h4>\n" + prizeProbs.map((v, i) => `${i} copies in prizes: ${(v * 100).toFixed(5)}% (${(v * 1).toFixed(7)})`).join("<br>");
 
     
     let header = document.createElement('h3');
