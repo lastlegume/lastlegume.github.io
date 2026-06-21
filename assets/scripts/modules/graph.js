@@ -7,19 +7,19 @@ function graph(func, canvas, settings) {
     let isFunction = false;
     let funcs = [];
     let layers = [];
-    if(Object.keys(settings).includes("layer"))
+    if (Object.keys(settings).includes("layer"))
         layers = settings.layers;
     else
         layers = [0];
     if (Object.keys(func).includes("function")) {
-        funcs.push(...(func.function).map((e, i)=>[e, true, layers[Math.min(layers.length-1, i)]]));
+        funcs.push(...(func.function).map((e, i) => [e, true, layers[Math.min(layers.length - 1, i)]]));
         isFunction = true;
     }
     else if (Object.keys(func).includes("list"))
-        funcs.push(...(func.list).map((e, i)=>[e, false, layers[funcs.length+Math.min(layers.length-1, i)]]));
-//    console.log(funcs);
-    funcs.sort((a,b)=>a[2]-b[2]);
-//    console.log(funcs);
+        funcs.push(...(func.list).map((e, i) => [e, false, layers[funcs.length + Math.min(layers.length - 1, i)]]));
+    //    console.log(funcs);
+    funcs.sort((a, b) => a[2] - b[2]);
+    //    console.log(funcs);
     let coords = 0;
     if (settings.coords)
         coords = settings.coords;
@@ -49,7 +49,7 @@ function graph(func, canvas, settings) {
     for (let funcIdx = 0; funcIdx < funcs.length; funcIdx++) {
         func = funcs[funcIdx][0];
         isFunction = funcs[funcIdx][1]
-        if(func)
+        if (func)
             ctx.globalAlpha = 1;
 
         let col = cols[funcIdx];
@@ -308,7 +308,7 @@ function factorial(n) {
     return n * factorial(n - 1);
 }
 //data is an object that either contains key data and the raw data or key binQuantities that has an a list of quantities for each bin
-//settings can have title, xRange, xlab, color, coords, highlight, highlightCol, mean
+//settings can have title, xRange, xlab, color, coords, highlight, highlightCol, mean, numDigits
 function hist(canvas, data, numBins, settings) {
     let coords = 0;
     if (settings.coords)
@@ -335,10 +335,12 @@ function hist(canvas, data, numBins, settings) {
         thresholds.push(min + i * binSize);
     }
     let numInBins = Array(numBins).fill(0);
+
     if (Object.keys(data).includes("binQuantities")) {
         data = data.binQuantities;
-        for (let i = 0; i < data.length; i++)
+        for (let i = 0; i < data.length; i++) {
             numInBins[i] = data[i];
+        }
     } else {
         for (let val of data) {
             for (let i = 0; i < numBins; i++) {
@@ -347,6 +349,13 @@ function hist(canvas, data, numBins, settings) {
             }
         }
     }
+
+    let numDigits = -1;
+    if (settings.numDigits) {
+        numDigits = settings.numDigits;
+    }
+
+
     let ctx = canvas.getContext('2d');
     ctx.clearRect(coords.x, coords.y, coords.w, coords.h);
 
@@ -361,12 +370,10 @@ function hist(canvas, data, numBins, settings) {
         ctx.fillText(settings.title, coords.x + coords.w / 2 + padding / 2, coords.y + 24);
     }
     if (settings.mean) {
-        ctx.fillText(`Mean: ${settings.mean}`, coords.x + coords.w / 2 + padding / 2, coords.y + 48);
+        ctx.fillText(`Mean: ${(numDigits>-1)?((settings.mean).toFixed(numDigits)):(settings.mean)}`, coords.x + coords.w / 2 + padding / 2, coords.y + 48);
 
     }
     ctx.font = "12px 'Trebuchet MS'";
-
-
     ctx.lineWidth = 2;
 
     //labels
@@ -392,10 +399,11 @@ function hist(canvas, data, numBins, settings) {
         ctx.fillRect(padding + coords.x + binWidth * i, coords.y + padding + ((coords.h - padding * 2) * (1 - numInBins[i] / total)), binWidth, (coords.h - padding * 2) * (numInBins[i] / total));
 
         ctx.globalAlpha = 1;
+
         if ((coords.h - padding * 2) * (numInBins[i] / total) > 30)
-            ctx.fillText(numInBins[i], padding + coords.x + binWidth * (i + 0.5), coords.y + padding + ((coords.h - padding * 2) * (1 - numInBins[i] / total)) + 16, binWidth)
+            ctx.fillText((numDigits>-1)?((numInBins[i]).toFixed(numDigits)):(numInBins[i]), padding + coords.x + binWidth * (i + 0.5), coords.y + padding + ((coords.h - padding * 2) * (1 - numInBins[i] / total)) + 16, binWidth)
         else
-            ctx.fillText(numInBins[i], padding + coords.x + binWidth * (i + 0.5), coords.y + padding + ((coords.h - padding * 2) * (1 - numInBins[i] / total)) - 7, binWidth)
+            ctx.fillText((numDigits>-1)?((numInBins[i]).toFixed(numDigits)):(numInBins[i]), padding + coords.x + binWidth * (i + 0.5), coords.y + padding + ((coords.h - padding * 2) * (1 - numInBins[i] / total)) - 7, binWidth)
         if (i == settings.highlight) {
             ctx.fillStyle = settings.color;
             ctx.strokeStyle = settings.color;
@@ -414,9 +422,9 @@ function hist(canvas, data, numBins, settings) {
 }
 
 
-function zngi(params, canvas, settings){
+function zngi(params, canvas, settings) {
     let coords = { x: 0, y: 0, w: canvas.width, h: canvas.height, padding: 40 };
-    if(settings.coords)
+    if (settings.coords)
         coords = settings.coords;
 
     drawAxes(canvas, coords);
