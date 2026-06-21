@@ -9,13 +9,16 @@ toc: true
 ---
 
 Recently, I wrote a [post about how one can calculate the probability that a given card has a given number of copies in the prize cards in the Pokémon TCG](/blog/prize_probability). If you haven't read that post, please do because this is merely an explanation of how my R program implements the methods described in the post. As a reminder, the card we are finding the probabilities for is referred to as the target card from here this point on. Without further ado, let's get started. Here is a link to the full [Rmarkdown file](/assets/blog/prizeprobs/prizeProbabilitiesRelease.nb.html) for reference.  
+
 In each case, I collected data on the probabilities of a number of copies of the target being in hand and probabilities of a number of copies being in the prize cards. I also found the probabilities of having 1 to 7 basics in the starting hand in the way.   
+
 I tried to use base R as much as possible, though I chose to use extraDistr to simplify the multivariate hypergeometric distribution. Additionally, this post is meant for people with a basic knowledge of R, but I will try a bit to explain things for those unfamiliar with R. I have also chose to exclude some code, such as instantiation of data frames or variables. As a reminder, *R indexes start at 1 and not 0*.
 
 
 # Naive Case (Ignoring Basics)
 
 As a reminder, this is the case where we ignore the requirement of having at least one basic in the starting hand. For this reason, the probabilities are slightly different. However, one way I verified that my method was working was by checking these naive results with the cases of having 54 basics or more. In these cases, we are guaranteed to have at least one basic in hand (there are not 7 non-basic cards in deck), so the probabilities should be the exact same as these naive results (and they are).  
+
 If you remember that this method is overly complex, I will include some revised code on how to do it more efficiently.  
 
 ```R
@@ -50,8 +53,11 @@ for(n in 1:59){ # n is the number of copies of the target card in deck, which mu
 ```
 
 This is the method I described to calculate the probabilities of being prized. First, we loop through every possible number of target card from 1 to 59 (n). For each value of n, we first find the probabilities of having 0 to 7 copies in hand, which we can do using `indivProb <- dhyper(0:(min(n,7)),n,60-n,7)`. An important note about dhyper is that we can pass it a vector as x (the first parameter: a vector of quantiles), and it will return a vector of the probabilities for each quantile. So, in this case, it will return a 8 element vector containing the probabilities of having 0 in hand, 1 in hand, up until 7 in hand. The min(n,7) makes sure that we don't do extra work finding the probabilities of having more copies in hand than total.    
+
 The next loop ( `for(i in max(n-52,1):min(length(indivProb),8))` ) checks each of the probabilities found previously, sets curHandProb to that the current probability, and finds the probability of having 0 to min(n,6) copies in the prize cards using `dhyper(0:min(n,6),n-i+1,52+i-n,6)`. As with before, the min function allows us to avoid checking probabilities that we know are going to be 0.    
+
 Then, we iterate over each of these probabilities, adding the probability of both having i copies in hand and j copies in the prize cards to the probability of having j copies prized.   
+
 If we repeat this for all values of i and j, we find the exact probabilities that 0 to 6 copies of a card are prized given that they have n copies in deck because we have found every possible case.       
 
 
@@ -74,6 +80,7 @@ As you can see, this code implements the method described in my previous post in
 # Taking Basics Into Account
 
 Keep in mind that this assumes that the target card is not a basic.   
+
 Since this method uses the multivariate hypergeometric distribution, we first start with generating a matrix of quantiles for the different arrangements of basics, targets, and other cards in the starting hand (referred to as hand arrangements). Important to note is the fact that I have removed all of the code I wrote to find the number of basics in hand. It's pretty self explanatory, and I chose to remove it to remove clutter and because you can easily write the dedicated code to find the probabilities in a couple of lines. 
 
 ```r
@@ -114,8 +121,11 @@ for(b in 1:59){ # b is the number of basics in deck
 ```
 
 We start with a loop for every number of basics from 1 to 59, represented by the value b. We stop at 59 because there needs to be at least one copy of the target card (if there isn't, what are we even doing). A typical number of basics is roughly 8 to 16 (I didn't do any math regarding this, this is just an estimation straight from my head), so anything above 25 is already pretty useless. However, for the sake of completion, I just went ahead and found the probabilities for every possible number of basic.    
+
 For each one of these possible values of b (copies of basics in deck), we check every possible number of copies of the target card, which ends up being from 1 to 60-b copies. Then, we find the probability of getting a hand with at least one basic (which is `1-dhyper(0,b,60-b,7)` ) and adjust all of the probabilities of getting specific hand arrangements (which are found using extraDistr's dmvhyper in `dmvhyper(mat, c(60-b-n, b, n), 7)` ) by dividing them by the probability of having at least one basic in hand. This gives us the conditional probability that we get a specific hand arrangement given that our starting hand has a basic. This is the actual probability of drawing a hand that has a specific combination of the three types cards as your starting hand because you draw hands until you have a hand with at least one basic, meaning that all starting hands must have one basic.   
+
 From here, it's the same as the previous method. If the hand arrangement has a nonzero chance of happening, then we find the probabilities of 0 to 6 copies of the target card being in the prize cards given that the specific hand arrangement occured. I defined h as the number of copies of the target card in the current hand arrangement, so we check the probability of having copies of the target card in the prizes given that there are n-h copies of the target in deck (using `dhyper(0:6,max(0,n-h),min(53+h-n, 53),6)`). Then, just add the probability of having j copies prized multiplied by the probability of getting hand arrangement mat\[c].  
+
 As you can see, this method is extremely similar to the previous method. All that changes is that we switched to finding the probabilities of hand arrangements instead of number of target card copies in hand. By dividing the probabilities of valid hand arrangments by the probability of having a valid hand, we get the actual probability of drawing that arrangement as the starting hand (you can verify this by adding all the adjusted probabilities together, which yields 1), which serves the exact same purpose as the number in hand in the naive method.
 
 # If The Target Is A Basic
