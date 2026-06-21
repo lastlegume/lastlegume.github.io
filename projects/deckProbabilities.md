@@ -27,10 +27,14 @@ tools: 6
     .btn{
         margin: 10px 0px;
     }
+    canvas{
+        padding-top: 1em;
+    }
     
 
 
 </style>
+<script src="/assets/scripts/modules/graph.js" defer></script>
 <script src="/assets/scripts/pages/deckProbabilities.js" defer></script>
 
 # Pokémon TCG Deck Probabilities

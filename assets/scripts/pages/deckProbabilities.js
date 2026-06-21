@@ -162,9 +162,11 @@ async function getExactProbabilities(c, b, isBasic) {
     exactOutput.innerHTML = "";
     let idx = (isBasic) ? ((c) + (b * 4) + 3536) : (c) + ((b - 1) * 60);
 
+    let handProbs = handRes.split("\n")[idx].split(",").slice(1).filter((v) => v > 0);
+    let prizeProbs = prizeRes.split("\n")[idx].split(",").slice(1).filter((v) => v > 0);
 
-    handText = "<h4>Exact Hand Probabilities:</h4>\n" + handRes.split("\n")[idx].split(",").slice(1).filter((v) => v > 0).map((v, i) => `${i} copies in hand: ${(v * 1).toFixed(6)}`).join("<br>");
-    prizeText = "<h4>Exact Prize Probabilities:</h4>\n" + prizeRes.split("\n")[idx].split(",").slice(1).filter((v) => v > 0).map((v, i) => `${i} copies in prizes: ${(v * 1).toFixed(6)}`).join("<br>");
+    handText = "<h4>Exact Hand Probabilities:</h4>\n" + handProbs.map((v, i) => `${i} copies in hand: ${(v * 1).toFixed(6)}`).join("<br>");
+    prizeText = "<h4>Exact Prize Probabilities:</h4>\n" + prizeProbs.map((v, i) => `${i} copies in prizes: ${(v * 1).toFixed(6)}`).join("<br>");
 
     
     let header = document.createElement('h3');
@@ -175,9 +177,21 @@ async function getExactProbabilities(c, b, isBasic) {
     hand.innerHTML = handText;
     exactOutput.appendChild(hand);
 
+    let handCanvas = document.createElement('canvas');
+    handCanvas.width=500;
+    handCanvas.height=300;
+    hist(handCanvas, { "binQuantities": handProbs.map((v)=>(v*1)) }, 7, { "xRange": [0, 7], "title": "Number In Starting Hand", "xlab": "Number in hand", "color": "#30A0FF", "mean": handProbs.reduce((p, c, i)=>p+c*i, 0), "numDigits": 4});
+    exactOutput.appendChild(handCanvas);
+
     let prize = document.createElement('div');
     prize.innerHTML = prizeText;
     exactOutput.appendChild(prize);
+
+    let prizeCanvas = document.createElement('canvas');
+    prizeCanvas.width=500;
+    prizeCanvas.height=300;
+    hist(prizeCanvas, { "binQuantities": prizeProbs.map((v)=>(v*1)) }, 7, { "xRange": [0, 7], "title": "Number In Prizes", "xlab": "Number in prizes", "color": "#30A0FF", "mean": prizeProbs.reduce((p, c, i)=>p+c*i, 0), "numDigits": 4});
+    exactOutput.appendChild(prizeCanvas);
 
 }
 
