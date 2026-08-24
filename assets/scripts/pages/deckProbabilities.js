@@ -174,6 +174,12 @@ async function getExactProbabilities(c, b, isBasic) {
     let header = document.createElement('h3');
     header.innerHTML = "Probabilities for this card";
     exactOutput.appendChild(header);
+    
+    if(isBasic){
+        let hand = document.createElement('div');
+        hand.innerHTML = "<h4>Probability of being able to start this Pokèmon</h4> "+((1-handProbs[0])*100).toFixed(5)+"%";
+        exactOutput.appendChild(hand);
+    }
 
     let hand = document.createElement('div');
     hand.innerHTML = handText;
