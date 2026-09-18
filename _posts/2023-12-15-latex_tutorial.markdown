@@ -16,7 +16,7 @@ This [tutorial](https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes) 
 
 # Question Writing
 
-To start writing questions, within the document, type `\begin{questions}`. Because questions is inside the brackets, this is called the questions environment. I will be using the term environment a lot going forward, so make sure to understand that environments apply formatting effects and are defined by a `\begin{environment}` and `\end{environment}` From this point on, `\question[point value]` can be used to start writing questions. After `\question`, write any text needed for the question. For example, a one point question with the text, "what is the color of the sky?", how would you write it?
+To start writing questions, within the document, type `\begin{questions}`. Because questions is inside the brackets, this is called the questions environment. I will be using the term environment a lot going forward, so make sure to understand that environments apply formatting effects and are defined by a `\begin{environment}` and `\end{environment}` From this point on, `\question[point value]` can be used to start writing questions. After `\question`, write any text needed for the question. For example, how would you write a one point question with the text "what is the color of the sky?"
 
 <details style = "padding-bottom:8px">
     <summary>Code</summary>
@@ -46,11 +46,11 @@ Example: to add choices for the numbers 1-4, what would you type? Assume the cor
 
 ### Oneparchoices
 
-To use oneparchoices, simply replace the choices in `\begin{choices}` and `\end{choices}` with oneparchoices. Thie environment places all of the choices on the same line, so a newline (`\\`) after the question is usually important in formatting the answer choices. It doesn't really work if answer choices are very long, but in most cases, this is the better choice of environment because of the space it saves.  
+To use oneparchoices, simply replace the choices in `\begin{choices}` and `\end{choices}` with oneparchoices. This environment places all of the choices on the same line, so a newline (`\\`) after the question is usually important in formatting the answer choices. It doesn't really work if answer choices are very long, but in most cases, this is the better choice of environment because of the space it saves.  
 
 ### True or False
 
-This is just an extension of multiple choice. Just use choices or oneparchoices with two answer choices (true and false)
+This is just an extension of multiple choice. Just use choices or oneparchoices with two answer choices (true and false).
 
 ### Multiple Select
 
@@ -58,7 +58,7 @@ Another extension of the multiple choice format. You can add multiple correct an
 
 ## Fill In The Blank (FIB)
 
-To add FIB questions, use `\fillin[answer][length]` with length as a LaTeX measurement. You do not need either of the bracketed sections (brackets indicate that a parameter is optional), but it is usually better to include them. A default length can be set in the preamble with `\setlength\fillinlinelength{length}` with length as a LaTeX measurement. I usually add a newline (`\\`) after the question and set the default length to the width of the text (`\setlength\fillinlinelength{\textwidth}`), so that there is a fillin line underneath the question spanning the full length of the page for the answer to be written on. 
+To add FIB questions, use `\fillin[answer][length]` with length as a LaTeX measurement. You do not need either of the bracketed sections (brackets indicate that a parameter is optional), but it is usually better to include them. A default length can be set in the preamble with `\setlength\fillinlinelength{length}` with length as a LaTeX measurement. I usually add a newline (`\\`) after the question and set the default length to the width of the text (`\setlength\fillinlinelength{0.95\textwidth}`), so that there is a fillin line underneath the question spanning the full length of the page for the answer to be written on. 
 
 ## Short Answer Questions (SAQ)
 
