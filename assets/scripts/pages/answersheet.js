@@ -26,7 +26,10 @@ let expectAnswer = false;
 let showAnswerChoices = false;
 
 function convertText() {
-    let input = inputArea.value.split("\n");
+    let rawInput = inputArea.value.split("\n");
+    let input = rawInput.filter((line) => line.trim()!== "");
+    console.log(input);
+
     //   console.log(input);
     let output = "";
     let maxNumAnswers = 0;
@@ -41,18 +44,20 @@ function convertText() {
     expectAnswer = document.getElementById("expectAnswer").checked;
     FIBThreshold = document.getElementById("FIBThreshold").value * 1;
 
-    const qregex = /\\(sub)*?(part|question)\[(\d*?)\s*?(\\half)*?\]/g;
+    const qregex = /\\((q?(sub)*?part)|q(uestion)?)\[(\d*?)\s*?(\\half)*?\]/g;
+    const onlyQregex  = /^\\((q?(sub)*?part)|(q(uestion)?))/g;
+
     for (let i = 0; i < input.length; i++) {
-        if (qregex.test(input[i])) {
+        if (qregex.test(input[i]) && input[i].trim().substring(0, marker.length) !== marker) {
             let question = "";
             question += input[i].match(qregex) + " ";
-            for (let j = i + 1; j < input.length; j++) {
-                if (input[j].trim() === "") {
-                    input.splice(j, 1);
-                    j--;
-                } else
-                    break;
-            }
+            // for (let j = i + 1; j < input.length; j++) {
+            //     if (input[j].trim() === "") {
+            //         input.splice(j, 1);
+            //         j--;
+            //     } else
+            //         break;
+            // }
             if (i < input.length - 1) {
                 // short answer/fib
                 input[i + 1] = input[i + 1].trim();
@@ -64,9 +69,9 @@ function convertText() {
 
                     if ((input[i + 1].trim().length > FIBThreshold && frqtype.value !== "forceFIB") || frqtype.value.includes("solution")) {
                         if (frqtype.value === "default")
-                            question += "\\hspace{.1em}\n\\begin{solutionbox}{" + ((autoCalcSASize.checked) ? 2 + Math.floor((input[i + 1].length) ** .5) : document.getElementById("SAsize").value) + "em}\n" + input[i + 1].trim().substring(marker.length).trim() + "\n\\end{solutionbox}";
+                            question += "\\hspace{.1em}\n\\begin{solutionbox}{" + ((autoCalcSASize.checked) ? 2 + Math.floor((input[i + 1].length) ** .25) : document.getElementById("SAsize").value) + "em}\n" + input[i + 1].trim().substring(marker.length).trim() + "\n\\end{solutionbox}";
                         else
-                            question += `\\hspace{.1em}\n\\begin{${frqtype.value.substring(5)}}${((frqtype === "forcesolutionbox") ? "{" : "[")}${(autoCalcSASize.checked) ? 2 + Math.floor((input[i + 1].length) ** .5) : document.getElementById("SAsize").value}em${((frqtype === "forcesolutionbox") ? "}" : "]")}\n${input[i + 1].trim().substring(marker.length).trim()}\n\\end{${frqtype.value.substring(5)}}`;
+                            question += `\\hspace{.1em}\n\\begin{${frqtype.value.substring(5)}}${((frqtype === "forcesolutionbox") ? "{" : "[")}${(autoCalcSASize.checked) ? 2 + Math.floor((input[i + 1].length) ** .25) : document.getElementById("SAsize").value}em${((frqtype === "forcesolutionbox") ? "}" : "]")}\n${input[i + 1].trim().substring(marker.length).trim()}\n\\end{${frqtype.value.substring(5)}}`;
                     } else {
                         question += "\\fillin[" + input[i + 1].trim().substring(marker.length).trim() + "][" + document.getElementById("FIBsize").value + "]";
                     }
@@ -137,9 +142,9 @@ function convertText() {
                     end++;
                     if ((input[i + 1].length > FIBThreshold && frqtype.value !== "forceFIB") || frqtype.value.includes("solution")) {
                         if (frqtype.value === "default")
-                            question += "\\hspace{.1em}\n\\begin{solutionbox}{" + (autoCalcSASize.checked) ? 2 + Math.floor((input[i + 1].length) ** .5) : document.getElementById("SAsize").value + "em}\n" + input[i + 1].trim().substring(marker.length).trim() + "\n\\end{solutionbox}";
+                            question += "\\hspace{.1em}\n\\begin{solutionbox}{" + (autoCalcSASize.checked) ? 2 + Math.floor((input[i + 1].length) ** .25) : document.getElementById("SAsize").value + "em}\n" + input[i + 1].trim().substring(marker.length).trim() + "\n\\end{solutionbox}";
                         else
-                            question += `\\hspace{.1em}\n\\begin{${frqtype.value.substring(5)}}${frqtype === "forcesolutionbox" ? "{" : "["}${(autoCalcSASize.checked) ? 2 + Math.floor((input[i + 1].length) ** .5) : document.getElementById("SAsize").value}em${frqtype === "forcesolutionbox" ? "}" : "]"}\n${input[i + 1].trim().substring(marker.length).trim()}\n\\end{${frqtype.value.substring(5)}}`;
+                            question += `\\hspace{.1em}\n\\begin{${frqtype.value.substring(5)}}${frqtype === "forcesolutionbox" ? "{" : "["}${(autoCalcSASize.checked) ? 2 + Math.floor((input[i + 1].length) ** .25) : document.getElementById("SAsize").value}em${frqtype === "forcesolutionbox" ? "}" : "]"}\n${input[i + 1].trim().substring(marker.length).trim()}\n\\end{${frqtype.value.substring(5)}}`;
                     } else {
                         question += "\\fillin[" + input[i + 1].trim().substring(marker.length).trim() + "][" + document.getElementById("FIBsize").value + "]";
                     }
@@ -153,9 +158,9 @@ function convertText() {
                     let questionLength = input[i].replaceAll(qregex, "").trim().length;
                     if ((questionLength > FIBThreshold && frqtype.value !== "forceFIB") || frqtype.value.includes("solution")) {
                         if (frqtype.value === "default")
-                            question += "\\hspace{.1em}\n\\begin{solutionbox}{" + ((autoCalcSASize.checked) ? 2 + Math.floor((questionLength) ** .5) : document.getElementById("SAsize").value) + "em}\n\n\\end{solutionbox}";
+                            question += "\\hspace{.1em}\n\\begin{solutionbox}{" + ((autoCalcSASize.checked) ? 2 + Math.floor((questionLength) ** .25) : document.getElementById("SAsize").value) + "em}\n\n\\end{solutionbox}";
                         else
-                            question += `\\hspace{.1em}\n\\begin{${frqtype.value.substring(5)}}${((frqtype === "forcesolutionbox") ? "{" : "[")}${((autoCalcSASize.checked) ? 2 + Math.floor((questionLength) ** .5) : document.getElementById("SAsize").value)}em${((frqtype === "forcesolutionbox") ? "}" : "]")}\n\n\\end{${frqtype.value.substring(5)}}`;
+                            question += `\\hspace{.1em}\n\\begin{${frqtype.value.substring(5)}}${((frqtype === "forcesolutionbox") ? "{" : "[")}${((autoCalcSASize.checked) ? 2 + Math.floor((questionLength) ** .25) : document.getElementById("SAsize").value)}em${((frqtype === "forcesolutionbox") ? "}" : "]")}\n\n\\end{${frqtype.value.substring(5)}}`;
                     } else {
                         question += "\\fillin[ ][" + document.getElementById("FIBsize").value + "]";
                     }
@@ -180,7 +185,7 @@ function convertText() {
                 }
                 consecutiveMCQ = 0;
                 output += input[i] + "\n";
-            } else if ((/\\(begin|end){(sub)*?parts}/g.test(input[i].toLowerCase())) && includeParts) {
+            } else if ((/\\(begin|end){q?(sub)*?parts}/g.test(input[i].toLowerCase())) && includeParts) {
                 if (consecutiveMCQ > 0) {
                     output += "\\end{multicols}\n";
                 }
@@ -192,7 +197,7 @@ function convertText() {
                 }
                 consecutiveMCQ = 0;
                 output += input[i] + "\n";
-            } else if ((/^\\(sub)*?(part|question)/g.test(input[i].toLowerCase().trim()))) { //&& includeEmptyQuestions
+            } else if ((onlyQregex.test(input[i].toLowerCase().trim())) && input[i].trim().substring(0, marker.length) !== marker) { //&& includeEmptyQuestions
                 if (consecutiveMCQ > 0) {
                     output += "\\end{multicols}\n";
                 }
@@ -200,7 +205,7 @@ function convertText() {
                 if (includeEmptyQuestions)
                     output += input[i] + "\n";
                 else
-                    output += input[i].toLowerCase().trim().match(/^\\(sub)*?(part|question)/g) + "\n";
+                    output += input[i].toLowerCase().trim().match(onlyQregex) + "\n";
             } else if ((/\\(if|else|fi)/g.test(input[i].toLowerCase()))) {
                 output += input[i] + "\n";
             }
