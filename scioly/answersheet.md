@@ -100,4 +100,4 @@ Any line that isn't a question or its answer (images, lists, section headers) is
 \end{oneparchoices}
 ```
 
-To use this tool, simply write multiple choice questions normally and add the answer to free response questions to the line after in comments like seen above. It is VERY important that no lines are skipped between the questions and the answer choices or the commented answer because the program will not recognize the answer if lines are skipped in between. Questions are from CWRU Invitational 2024 Forestry C. 
+To use this tool, simply write multiple choice questions normally and add the answer to free response questions to the line after in comments like seen above. Please note that `fillin` does not (for the most part) allow the use of brackets (`[` or `]`) in it, so please use `()` instead. Questions are from CWRU Invitational 2024 Forestry C. 
