@@ -51,13 +51,7 @@ function convertText() {
         if (qregex.test(input[i]) && input[i].trim().substring(0, marker.length) !== marker) {
             let question = "";
             question += input[i].match(qregex) + " ";
-            // for (let j = i + 1; j < input.length; j++) {
-            //     if (input[j].trim() === "") {
-            //         input.splice(j, 1);
-            //         j--;
-            //     } else
-            //         break;
-            // }
+
             if (i < input.length - 1) {
                 // short answer/fib
                 input[i + 1] = input[i + 1].trim();
