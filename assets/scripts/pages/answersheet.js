@@ -63,9 +63,9 @@ function convertText() {
 
                     if ((input[i + 1].trim().length > FIBThreshold && frqtype.value !== "forceFIB") || frqtype.value.includes("solution")) {
                         if (frqtype.value === "default")
-                            question += "\\hspace{.1em}\n\\begin{solutionbox}{" + ((autoCalcSASize.checked) ? 2 + Math.floor((input[i + 1].length) ** .25) : document.getElementById("SAsize").value) + "em}\n" + input[i + 1].trim().substring(marker.length).trim() + "\n\\end{solutionbox}";
+                            question += "\\hspace{.1em}\n\\begin{solutionbox}{" + ((autoCalcSASize.checked) ? 2 + Math.floor((input[i + 1].length) ** .35) : document.getElementById("SAsize").value) + "em}\n" + input[i + 1].trim().substring(marker.length).trim() + "\n\\end{solutionbox}";
                         else
-                            question += `\\hspace{.1em}\n\\begin{${frqtype.value.substring(5)}}${((frqtype === "forcesolutionbox") ? "{" : "[")}${(autoCalcSASize.checked) ? 2 + Math.floor((input[i + 1].length) ** .25) : document.getElementById("SAsize").value}em${((frqtype === "forcesolutionbox") ? "}" : "]")}\n${input[i + 1].trim().substring(marker.length).trim()}\n\\end{${frqtype.value.substring(5)}}`;
+                            question += `\\hspace{.1em}\n\\begin{${frqtype.value.substring(5)}}${((frqtype === "forcesolutionbox") ? "{" : "[")}${(autoCalcSASize.checked) ? 2 + Math.floor((input[i + 1].length) ** .35) : document.getElementById("SAsize").value}em${((frqtype === "forcesolutionbox") ? "}" : "]")}\n${input[i + 1].trim().substring(marker.length).trim()}\n\\end{${frqtype.value.substring(5)}}`;
                     } else {
                         question += "\\fillin[" + input[i + 1].trim().substring(marker.length).trim() + "][" + document.getElementById("FIBsize").value + "]";
                     }
@@ -136,9 +136,9 @@ function convertText() {
                     end++;
                     if ((input[i + 1].length > FIBThreshold && frqtype.value !== "forceFIB") || frqtype.value.includes("solution")) {
                         if (frqtype.value === "default")
-                            question += "\\hspace{.1em}\n\\begin{solutionbox}{" + (autoCalcSASize.checked) ? 2 + Math.floor((input[i + 1].length) ** .25) : document.getElementById("SAsize").value + "em}\n" + input[i + 1].trim().substring(marker.length).trim() + "\n\\end{solutionbox}";
+                            question += "\\hspace{.1em}\n\\begin{solutionbox}{" + (autoCalcSASize.checked) ? 2 + Math.floor((input[i + 1].length) ** .35) : document.getElementById("SAsize").value + "em}\n" + input[i + 1].trim().substring(marker.length).trim() + "\n\\end{solutionbox}";
                         else
-                            question += `\\hspace{.1em}\n\\begin{${frqtype.value.substring(5)}}${frqtype === "forcesolutionbox" ? "{" : "["}${(autoCalcSASize.checked) ? 2 + Math.floor((input[i + 1].length) ** .25) : document.getElementById("SAsize").value}em${frqtype === "forcesolutionbox" ? "}" : "]"}\n${input[i + 1].trim().substring(marker.length).trim()}\n\\end{${frqtype.value.substring(5)}}`;
+                            question += `\\hspace{.1em}\n\\begin{${frqtype.value.substring(5)}}${frqtype === "forcesolutionbox" ? "{" : "["}${(autoCalcSASize.checked) ? 2 + Math.floor((input[i + 1].length) ** .35) : document.getElementById("SAsize").value}em${frqtype === "forcesolutionbox" ? "}" : "]"}\n${input[i + 1].trim().substring(marker.length).trim()}\n\\end{${frqtype.value.substring(5)}}`;
                     } else {
                         question += "\\fillin[" + input[i + 1].trim().substring(marker.length).trim() + "][" + document.getElementById("FIBsize").value + "]";
                     }
@@ -152,9 +152,9 @@ function convertText() {
                     let questionLength = input[i].replaceAll(qregex, "").trim().length;
                     if ((questionLength > FIBThreshold && frqtype.value !== "forceFIB") || frqtype.value.includes("solution")) {
                         if (frqtype.value === "default")
-                            question += "\\hspace{.1em}\n\\begin{solutionbox}{" + ((autoCalcSASize.checked) ? 2 + Math.floor((questionLength) ** .25) : document.getElementById("SAsize").value) + "em}\n\n\\end{solutionbox}";
+                            question += "\\hspace{.1em}\n\\begin{solutionbox}{" + ((autoCalcSASize.checked) ? 2 + Math.floor((questionLength) ** .35) : document.getElementById("SAsize").value) + "em}\n\n\\end{solutionbox}";
                         else
-                            question += `\\hspace{.1em}\n\\begin{${frqtype.value.substring(5)}}${((frqtype === "forcesolutionbox") ? "{" : "[")}${((autoCalcSASize.checked) ? 2 + Math.floor((questionLength) ** .25) : document.getElementById("SAsize").value)}em${((frqtype === "forcesolutionbox") ? "}" : "]")}\n\n\\end{${frqtype.value.substring(5)}}`;
+                            question += `\\hspace{.1em}\n\\begin{${frqtype.value.substring(5)}}${((frqtype === "forcesolutionbox") ? "{" : "[")}${((autoCalcSASize.checked) ? 2 + Math.floor((questionLength) ** .35) : document.getElementById("SAsize").value)}em${((frqtype === "forcesolutionbox") ? "}" : "]")}\n\n\\end{${frqtype.value.substring(5)}}`;
                     } else {
                         question += "\\fillin[ ][" + document.getElementById("FIBsize").value + "]";
                     }
